@@ -2,7 +2,7 @@
 
 ![Screenshot 2025-03-04 at 7 16 48 PM](https://github.com/user-attachments/assets/7ed79f9c-9144-4870-accd-500085a15592)
 
-![image](https://github.com/user-attachments/assets/5b2813a5-f493-4665-8964-77359b5be93a)
+![image](./image/devsec_tictac.png)
 
 ## Features
 
@@ -262,6 +262,7 @@ TOKEN
 
 5. Paste the token as the value.
 6. Save the secret.
+![image](./image/devsec_token.png)
 
 The workflow below refers to it as `${{ secrets.TOKEN }}`.
 
@@ -459,7 +460,7 @@ You can also log in from a machine with Docker:
 ```bash
 echo "<GITHUB_TOKEN>" | docker login ghcr.io -u <GITHUB_USERNAME> --password-stdin
 ```
-
+![image](./image/devsec_ghcr.png)
 Run the image (replace the image reference with the exact image/tag shown in the workflow and manifest):
 
 ```bash
@@ -575,7 +576,7 @@ Verify that the updated player name/application is visible.
 Here we choose Kind because it is lightweight and can run Kubernetes clusters using Docker containers. create a cluster with one control-plane node and one worker node.
 
 Install Kind using the official Kind Quick Start instructions for Linux. After installing, verify:
-
+![image](./image/devsec_kind.png)
 ```bash
 kind version
 ```
@@ -639,7 +640,7 @@ Wait for the Argo CD components to become ready:
 ```bash
 kubectl get pods -n argocd
 ```
-
+![image](./image/devsec_argocd_pods.png)
 Proceed only when the Argo CD pods are running/ready.
 
 ---
@@ -691,13 +692,14 @@ Log in to the Argo CD UI with:
 - Password: the decoded value from the command above
 
 Change the initial admin password after the first login.
+![image](./image/devsec_argocd_ui.png)
 
 ---
 
 ## 15. Create the Argo CD application
 
-The instructor creates an application from the Argo CD UI.
-
+Create an application from the Argo CD UI.
+![image](./image/devsec_argocd_ui1.png)
 In Argo CD:
 
 1. Select **New App**.
@@ -714,6 +716,10 @@ In Argo CD:
 The path must match the folder containing the Kubernetes manifests. Check spelling carefully.
 
 Argo CD will read the manifests from Git and try to create the Kubernetes resources.
+
+![image](./image/devsec_argocd_ui2.png)
+![image](./image/devsec_argocd_ui3.png)
+![image](./image/devsec_argocd_ui4.png)
 
 ---
 
@@ -818,6 +824,8 @@ In GitHub Actions, confirm:
 7. Image is pushed to GHCR.
 8. The Kubernetes deployment manifest is updated with the new commit SHA.
 9. The workflow commits and pushes the manifest update.
+   
+![image](./image/devsec_cicd.png)
 
 ### 17.3 Verify Argo CD detects the manifest update
 
@@ -831,6 +839,8 @@ When the updated manifest is detected:
 - Kubernetes creates a new ReplicaSet for the updated Deployment.
 - New Pods start with the new image.
 - Old Pods are replaced according to the Deployment rollout.
+
+![image](./image/devsec_argocd_ui5.png)
 
 Check from the terminal:
 
@@ -882,6 +892,8 @@ Verify that the player name reflects the latest source-code change. This confirm
 - Argo CD detected the Git change.
 - Kubernetes deployed the new image.
 - The running application reflects the new code.
+
+![image](./image/devsec_tictac.png)
 
 ---
 ## 19. Final project checklist
